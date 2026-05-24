@@ -1,0 +1,539 @@
+[21/05/2026 15:12] Mustafa Tlmc: The Agent Pédagogique has exactly 3 core responsibilities:
+  1. Manage student and teacher accounts
+  2. Configure timetables (groups, rooms, teachers)
+  3. Validate and officially publish final grades
+
+The re-enrollment management is part of responsibility #1.
+
+=========================================================
+🔐 1. AUTHENTICATION (Simulated)
+=========================================================
+
+- Login page with fields: Matricule agent + Password
+- Hardcoded credentials for demo:
+    Matricule: agent001
+    Password: Agent@2025
+- On success → redirect to Dashboard
+- Protect all routes: unauthenticated users redirected to /login
+- Logout button clears session and returns to login
+- "Mot de passe oublié" link → shows info modal 
+  (simulated, no real email)
+
+=========================================================
+📊 2. DASHBOARD PAGE
+=========================================================
+
+A summary overview of all three responsibility areas:
+
+BLOCK 1 — Comptes (Accounts overview):
+  - Total students in system
+  - Total teachers in system
+  - Students with re-enrollment validated
+  - Students with re-enrollment pending
+  - Students with incomplete files
+
+BLOCK 2 — Emplois du temps (Timetable overview):
+  - Total groups configured
+  - Total rooms available
+  - Sessions scheduled this week
+  - Conflicts detected (room double-booking or teacher overlap)
+
+BLOCK 3 — Notes (Grades overview):
+  - Modules with grades submitted but not yet validated
+  - Modules with grades validated but not yet published
+  - Modules fully published
+  - Total students with at least one missing grade
+
+CHARTS (use Recharts):
+  - Bar chart: re-enrollment status per Filière
+  - Pie chart: grade publication status 
+    (Soumis / Validé / Publié / En attente)
+  - Line chart: daily re-enrollment submissions over 14 days
+
+ALERT PANEL:
+  - Students with missing documents
+  - Teachers with no assigned sessions this week
+  - Grade modules past submission deadline but still empty
+  - Room conflicts in the timetable
+
+QUICK ACTIONS:
+  - "Valider toutes les notes en attente" → confirmation modal → 
+    bulk update in state
+  - "Publier toutes les notes validées" → confirmation modal → 
+    bulk update in state
+  - "Exporter rapport global PDF"
+
+=========================================================
+👤 3. STUDENT ACCOUNT MANAGEMENT
+=========================================================
+
+=== 3A. STUDENT LIST ===
+
+Paginated, filterable table of all students (from mock data).
+
+Columns:
+  - Matricule
+  - Nom & Prénom
+  - Filière / Spécialité
+  - Niveau (L1, L2, L3, M1, M2)
+  - Groupe
+  - Statut compte (Actif / Suspendu / Archivé)
+  - Statut réinscription (Validé / En attente / Rejeté)
+  - Statut paiement (Payé / Non payé)
+  - Actions: [Voir] [Modifier] [Suspendre/Activer] [Supprimer]
+
+Filters (all functional, live update):
+  - Search by name or matricule
+  - Filter by Filière
+  - Filter by Niveau
+  - Filter by Groupe
+  - Filter by Statut compte
+  - Filter by Statut réinscription
+  - Filter by Statut paiement
+
+Bulk actions:
+  - Select multiple → Activate / Suspend / Archive / Export
+
+=== 3B. ADD NEW STUDENT FORM ===
+
+Fields:
+  - Nom, Prénom, Date de naissance, Wilaya
+  - NIN (Numéro d'identification nationale)
+  - Filière, Niveau, Groupe
+  - Email universitaire (auto-generated from matricule)
+  - Password (auto-generated, shown once)
+  - Upload: photo, CNI, documents (simulated)
+
+On submit → adds student to mock data state + shows success toast.
+
+=== 3C. STUDENT DETAIL & EDIT PAGE ===
+
+SECTION A — Personal Info:
+  - All personal fields editable inline
+  - Profile photo placeholder
+  - Account status badge + toggle button
+
+SECTION B — Academic Info:
+  - Filière, Niveau, Groupe, Academic year
+  - Editable by agent
+[21/05/2026 15:12] Mustafa Tlmc: SECTION C — Re-enrollment File:
+  - Payment details:
+      Amount paid, method (Edahabia / CCP), 
+      reference number, payment date, confirmation status
+  - Documents checklist with status per document:
+      ✅ Submitted / ⚠️ Missing / ✔️ Verified by agent
+      Each document has: [Télécharger (simulated)] + 
+      [Marquer comme vérifié] checkbox
+  - Re-enrollment actions:
+      [✅ VALIDER] → updates status + logs in audit trail
+      [❌ REJETER] → modal with required rejection reason field
+      [⚠️ METTRE EN ATTENTE] → updates status + logs
+      [🖨 IMPRIMER ATTESTATION] → generates PDF with 
+       student info and "Réinscription validée" stamp
+
+SECTION D — Grade Summary (read-only here):
+  - Table of all modules this student is enrolled in
+  - Columns: Module name, Coefficient, Note CC, Note Exam, 
+    Moyenne module, Statut (Validé / En attente / Absent)
+
+SECTION E — Audit Trail:
+  - Chronological log of all actions on this student's file
+  - Each entry: Date + Time, Action, Agent name
+
+=== 3D. NOTIFICATIONS TO STUDENTS ===
+
+  - Send message to one student or a group
+  - Pre-written templates:
+      "Votre réinscription a été validée"
+      "Document manquant : veuillez soumettre [document]"
+      "Votre paiement n'a pas été confirmé"
+      "La date limite approche"
+  - Free text area for custom message
+  - Notification history table: 
+    Recipient | Message | Date | Statut (Envoyé)
+
+=========================================================
+👨‍🏫 4. TEACHER ACCOUNT MANAGEMENT
+=========================================================
+
+=== 4A. TEACHER LIST ===
+
+Paginated, filterable table of all teachers (from mock data).
+
+Columns:
+  - Matricule enseignant
+  - Nom & Prénom
+  - Grade (MAA, MAB, MCA, MCB, Professeur)
+  - Département / Spécialité
+  - Modules assignés (count)
+  - Statut compte (Actif / Suspendu)
+  - Actions: [Voir] [Modifier] [Suspendre/Activer]
+
+Filters:
+  - Search by name or matricule
+  - Filter by Grade
+  - Filter by Département
+  - Filter by Statut
+
+=== 4B. ADD NEW TEACHER FORM ===
+
+Fields:
+  - Nom, Prénom, Date de naissance
+  - Grade académique
+  - Département / Spécialité
+  - Email universitaire
+  - Password (auto-generated)
+  - List of modules they can teach (multi-select from mock modules list)
+
+On submit → adds teacher to mock data state.
+
+=== 4C. TEACHER DETAIL & EDIT PAGE ===
+
+SECTION A — Personal & Professional Info:
+  - All fields editable inline
+  - Account status badge + toggle
+
+SECTION B — Teaching Load:
+  - Table of all modules assigned to this teacher:
+    Module | Groupe(s) | Heures/semaine | Type (Cours/TD/TP)
+  - [Assigner un module] button → opens modal with 
+    dropdown of available modules + groupe selector
+  - [Retirer module] button per row
+
+SECTION C — Weekly Schedule (read-only view):
+  - Shows this teacher's sessions from the timetable
+  - Highlights any conflicts in red
+
+SECTION D — Grade Submission Status:
+  - Per module: has the teacher submitted grades? Yes / No
+  - Last submission date
+
+=========================================================
+📅 5. TIMETABLE MANAGEMENT (Emplois du Temps)
+=========================================================
+
+=== 5A. TIMETABLE OVERVIEW ===
+
+  - Dropdown to select: Filière + Niveau + Groupe
+  - Weekly grid view (Monday to Saturday, 8:00 → 18:00)
+  - Time slots: 8h-10h / 10h-12h / 12h-14h / 14h-16h / 16h-18h
+  - Each cell shows: Module name, Teacher, Room, Type (C/TD/TP)
+  - Color coding by type: 
+      Blue = Cours magistral
+      Green = Travaux dirigés (TD)
+      Orange = Travaux pratiques (TP)
+  - Conflict detection: 
+      If a teacher or room is double-booked → 
+      highlight the cell in red + show warning badge
+
+=== 5B. ADD / EDIT SESSION ===
+[21/05/2026 15:12] Mustafa Tlmc: Clicking an empty cell or [+ Ajouter session] opens a modal:
+  Fields:
+    - Day (dropdown)
+    - Time slot start + end (dropdowns)
+    - Module (dropdown from mock modules)
+    - Teacher (dropdown filtered by module compatibility)
+    - Room (dropdown from mock rooms list)
+    - Type: Cours / TD / TP (radio buttons)
+    - Groupe (dropdown)
+  On save → adds session to timetable state
+  On conflict detected → show error and block save
+
+=== 5C. ROOM MANAGEMENT ===
+
+  - Table of all rooms:
+    Salle | Capacité | Type (Amphithéâtre / Salle TD / Labo) | 
+    Disponibilité | Actions
+  - [Ajouter une salle] button → form with: 
+    Nom salle, Capacité, Type
+  - [Modifier] and [Désactiver] per room
+  - Room availability view: 
+    clicking a room shows its weekly occupation grid
+
+=== 5D. GROUP MANAGEMENT ===
+
+  - Table of all groups per Filière/Niveau:
+    Groupe | Filière | Niveau | Nb étudiants | Actions
+  - [Ajouter groupe] → form: Nom groupe, Filière, Niveau
+  - [Assigner étudiants] → opens student list filtered 
+    by Filière/Niveau, agent selects students → saves to state
+  - [Voir emploi du temps du groupe] → links to 5A 
+    pre-filtered for this group
+
+=== 5E. EXPORT TIMETABLE ===
+
+  - [Exporter PDF] → generates a clean PDF of the 
+    selected group's weekly timetable
+  - [Exporter Excel] → exports the timetable grid as xlsx
+
+=========================================================
+📝 6. GRADES MANAGEMENT (Notes)
+=========================================================
+
+This is the most critical module. 
+Grades go through 3 stages: Soumis → Validé → Publié.
+Only the Agent Pédagogique can move grades from Validé → Publié.
+
+=== 6A. GRADES OVERVIEW TABLE ===
+
+Table of all modules across all groups:
+
+Columns:
+  - Module name
+  - Filière / Niveau / Groupe
+  - Enseignant responsable
+  - Notes soumises (Yes/No + submission date)
+  - Statut: Soumis / Validé / Publié / En attente
+  - Actions: [Voir notes] [Valider] [Publier] [Rejeter]
+
+Filters:
+  - Search by module name
+  - Filter by Filière
+  - Filter by Niveau
+  - Filter by Groupe
+  - Filter by Statut
+
+=== 6B. MODULE GRADE DETAIL PAGE ===
+
+  Shows the full grade sheet for one module + group:
+
+  Table columns per student:
+    - Matricule
+    - Nom & Prénom
+    - Note Contrôle Continu (CC) — out of 20
+    - Note Examen (EX) — out of 20
+    - Moyenne module = (CC × 0.4) + (EX × 0.6) — auto-calculated
+    - Résultat: Admis (≥10) / Ajourné (<10) / Absent
+    - Observations (text field, editable before validation)
+
+  AGENT ACTIONS on this page:
+    [✅ VALIDER LES NOTES] → 
+      - Only enabled if all students have grades entered
+      - Confirmation modal: "Voulez-vous valider les notes 
+        de ce module ? Cette action ne peut pas être annulée."
+      - On confirm → status changes to "Validé" + 
+        logs in audit trail + disables further editing
+
+    [📢 PUBLIER OFFICIELLEMENT] → 
+      - Only enabled if status is "Validé"
+      - Confirmation modal: "Les notes seront visibles par 
+        les étudiants. Confirmer la publication ?"
+      - On confirm → status changes to "Publié" + 
+        timestamp + logs in audit trail
+      - Once published → grades are locked and read-only
+
+    [❌ REJETER (renvoyer à l'enseignant)] →
+      - Opens modal with required reason field
+      - Status resets to "En attente"
+      - Logs rejection reason in audit trail
+
+    [🖨 EXPORTER PV DE NOTES PDF] →
+      - Generates an official-looking PDF grade report (PV)
+      - Includes: University name, Filière, Niveau, Groupe, 
+        Module, Academic year, list of students with grades,
+        Validation date, Agent signature line
+
+=== 6C. DELIBERATION SUMMARY ===
+
+  Per Filière + Niveau + Groupe, once all modules are published:
+
+  Summary table per student:
+    - Matricule, Nom & Prénom
+    - Average per module
+    - Moyenne générale (weighted by coefficients)
+    - Total credits obtained
+    - Decision: Admis / Ajourné / Redoublant / Passage conditionnel
+
+  Agent can:
+    [Valider les décisions] → locks the deliberation
+    [Exporter PV de délibération PDF]
+    [Exporter Excel]
+[21/05/2026 15:12] Mustafa Tlmc: Rules applied automatically in state:
+    - Admis if Moyenne générale ≥ 10 AND no module < 5
+    - Ajourné if Moyenne générale < 10
+    - Redoublant if already failed same level before 
+      (flag in mock data)
+
+=========================================================
+📅 7. ACADEMIC CALENDAR PAGE
+=========================================================
+
+  - Monthly calendar view
+  - Pre-loaded events from mock data:
+      "Début réinscriptions pédagogiques"
+      "Début paiement en ligne"
+      "Date limite soumission des notes"
+      "Délibérations S1 / S2"
+      "Publication officielle des résultats"
+      "Désactivation des comptes étudiants"
+  - Clicking a date → side panel with event details
+  - Agent can add personal notes to any date (stored in state)
+  - Color coding:
+      Blue = Administrative deadline
+      Green = Start of a period
+      Red = End / publication / deactivation
+      Yellow = Personal agent note
+
+=========================================================
+📊 8. REPORTS PAGE
+=========================================================
+
+REPORT 1 — État des réinscriptions:
+  - Per Filière: Total / Validé / En attente / Rejeté
+  - [Export PDF] + [Export Excel]
+
+REPORT 2 — État des paiements:
+  - Per Filière: Payé vs Non payé
+  - [Export PDF] + [Export Excel]
+
+REPORT 3 — Dossiers incomplets:
+  - Students with missing documents
+  - [Export PDF] + [Export Excel]
+
+REPORT 4 — État des notes par module:
+  - Per module: Soumis / Validé / Publié / En attente
+  - [Export PDF] + [Export Excel]
+
+REPORT 5 — Résultats de délibération:
+  - Per Filière/Niveau: Admis / Ajourné / Redoublant counts
+  - [Export PDF] + [Export Excel]
+
+REPORT 6 — Emplois du temps:
+  - Full timetable per group
+  - [Export PDF] + [Export Excel]
+
+REPORT 7 — Récapitulatif global:
+  - One-page summary of all key indicators
+  - [Imprimer / Export PDF]
+
+=========================================================
+⚙️ 9. SETTINGS PAGE
+=========================================================
+
+All stored in React state (or localStorage):
+
+  ACADEMIC YEAR:
+    - Current year label (editable)
+    - Semester 1 dates (start / end)
+    - Semester 2 dates (start / end)
+    - Re-enrollment period dates
+    - Grade submission deadline
+    - Publication deadline
+
+  FILIERES & MODULES:
+    - List of Filières → add / remove
+    - Per Filière: list of modules → add / remove / edit coefficient
+
+  REQUIRED DOCUMENTS:
+    - List of required re-enrollment documents → add / remove
+
+  ROOMS:
+    - Managed here (same as 5C, linked)
+
+  AGENT PROFILE:
+    - Display Matricule and name (read-only)
+    - Change password form (simulated, shows success toast)
+
+=========================================================
+🗂 10. MOCK DATA — /src/data/mockData.js
+=========================================================
+
+STUDENTS (50 entries):
+  id, matricule, nom, prenom, dateNaissance, wilaya, nin,
+  filiere, niveau, groupe, anneeUniv, moyenne, credits,
+  decision, statutReinscription, statutPaiement, montantPaye,
+  methodePayment, referencePayment, datePayment,
+  documents: [{ type, soumis, verifie }],
+  statutDossier, dateSoumission, messages[], auditTrail[]
+
+  Distribution:
+    20 → Validé | 15 → En attente | 10 → Rejeté | 5 → Incomplet
+
+TEACHERS (15 entries):
+  id, matricule, nom, prenom, grade, departement,
+  modules: [], statutCompte, email, schedule[]
+
+MODULES (12 entries):
+  id, nom, coefficient, filiere, niveau, type, enseignantId
+
+GRADES (per module per student):
+  moduleId, etudiantId, noteCC, noteExam, moyenneModule,
+  resultat, statut (En attente / Soumis / Validé / Publié)
+
+ROOMS (10 entries):
+  id, nom, capacite, type, disponible
+
+GROUPS (6 entries):
+  id, nom, filiere, niveau, etudiantIds[]
+
+TIMETABLE SESSIONS (30 entries):
+  id, moduleId, enseignantId, salleId, groupeId,
+  jour, heureDebut, heureFin, type (Cours/TD/TP)
+
+FILIERES: Informatique, Mathématiques, Physique
+LEVELS: L1, L2, L3, M1, M2
+
+=========================================================
+🧭 11. ROUTING STRUCTURE (React Router v6)
+=========================================================
+[21/05/2026 15:12] Mustafa Tlmc: /login                        → Login page
+  /dashboard                    → Dashboard (protected)
+
+  /students                     → Student list
+  /students/new                 → Add student form
+  /students/:id                 → Student detail/edit
+
+  /teachers                     → Teacher list
+  /teachers/new                 → Add teacher form
+  /teachers/:id                 → Teacher detail/edit
+
+  /timetable                    → Timetable overview
+  /timetable/rooms              → Room management
+  /timetable/groups             → Group management
+
+  /grades                       → Grades overview table
+  /grades/:moduleId/:groupeId   → Module grade detail page
+  /grades/deliberation          → Deliberation summary
+
+  /calendar                     → Calendar page
+  /notifications                → Notifications page
+  /reports                      → Reports page
+  /settings                     → Settings page
+
+All routes except /login are protected. 
+Unauthenticated users are redirected to /login.
+
+=========================================================
+📦 12. DEPENDENCIES TO INSTALL
+=========================================================
+
+  - react-router-dom        → routing
+  - recharts                → dashboard charts
+  - zustand                 → global state management
+  - jspdf + html2canvas     → PDF export
+  - xlsx / SheetJS          → Excel export
+  - react-toastify          → toast notifications
+  - date-fns                → date formatting
+  - react-calendar          → calendar page
+
+=========================================================
+🚀 13. STARTING POINT
+=========================================================
+
+  - App starts at /login
+  - Demo credentials: agent001 / Agent@2025
+  - After login → redirect to /dashboard
+  - Sidebar navigation with sections:
+      • Tableau de bordS
+      • Comptes étudiants
+      • Comptes enseignants
+      • Emplois du temps
+      • Notes & Délibérations
+      • Calendrier
+      • Notifications
+      • Rapports
+      • Paramètres
+  - All state mutations are reflected globally across 
+    all pages during the session
+  - No page should crash if mock data is empty — 
+    show empty state messages instead

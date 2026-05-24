@@ -1,0 +1,33 @@
+i want the left sidebar to goes in and out 
+
+on TABLEAU DE BORD :  replace it with accueil 
+ - on the top left i want you to remove rapport d'exportation pdf and tableau de bord and to make it as the etudiant interface like on the top right the logo of the univ and next to it the username of the agent and under the departement he is in and on the top left etablisement and under it the univ name  . 
+ 
+ - on comptes & rienscriptions remove rienscriptions validees and en attente and dossier incomplets and add total faculty and total departement 
+
+ - on emolois du temps i want you to remove groupes configures and seances cette semaine and to leave salles disponibles and add seanves reported or annulee and leave conflits detectes 
+
+ - on notes et publications leave as it is 
+
+- remove reinscriptions par filiere and statut des notes 
+- remove soumissions quotidiennes de reinscription 
+-on alertes & avertissenments don't show anything that have a relation with inscription ( exp : 4 etudiant avec dossier incomplet ) 
+
+
+
+on COMPTES ETUDIANTS 
+
+- on filters remove toutes filieres and leave tous niveau and leave tous comptes and remove and toutes reinscription and tout paiement and add tous section and add tous groups . 
+
+- on ajouter un etudiant : 
+   . wilaya de naissance in the place of the wilaya 
+   . replace numero d'identification with numero de matricule 
+   . add section before the groupe 
+   
+on COMPTES ENSEIGNANTS 
+  - on the table on actions on modification (the pen )  make it clickable and when i click on it , it gave me the moduls that he teaches that semester because it could change the next semester , and what he teaches cm and td tp or anyother situation , and when we choose what he teaches (exp : cm and other filter pops choosing what section he teacher either section one or two or both , and if td or tp what groups he teaches ) and delebrate his role if he is a responsable or not of any module he teaches ,and this is for each module he teaches , if yes he is the responsable he will be able to fill the examen grades in the ensignant interface as we already dessuccessed this point , and make it able to delete the account if needed .  
+
+ - on ajouter un enseignant change the email with username . 
+ - on the departement make it able to be selection more then just one .
+ -plus i want to creat a rundom mote de pass that cantaines 6 letters a mix of them capital and small letters when i creer le compte the username of that ensignant plus the mote de pass pops up and i can copied them both , plus i want the mote de pass to be shown on actions on the eye efter i click on it hidden and i can click show mote de pass and see it . 
+ 

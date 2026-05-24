@@ -1,0 +1,353 @@
+this a rapport about the project of my fin detude i want you to extract all the ifos you need and you don't have or need to take the base de donnes and the tables in consideration i just want you to understand what is my project is about and after you anderstand it i am going to need you to give me a ui design for my project counting on the foto atashed as the design how it should be and how it sould look and the color pallete . i need you to be a profesional ui designer and to give me an academic design that would suits my project   . here is where you extract the infos : 
+
+Résumé                                                                                                        
+La gestion de l’information académique au sein des universités algériennes demeure fragmentée et difficilement accessible pour les étudiants. Face à cette réalité, le présent projet propose le développement d’une application web offrant à chaque étudiant un espace numérique personnalisé, sécurisé et intuitif. Cette plateforme centralise l’ensemble des informations académiques individuelles : consultation des notes par module, semestre et année universitaire avec affichage des moyennes et de la situation pédagogique (admis, ajourné, rattrapage) ; visualisation de l’emploi du temps selon la filière, le groupe et le niveau avec notifications en temps réel ; accès et téléchargement des supports de cours déposés par les enseignants (cours, TD, TP, corrigés, vidéos).
+Le développement repose sur les technologies HTML5/CSS3 pour l’interface, PHP pour le traitement côté serveur, et MySQL pour la gestion de la base de données relationnelle. Le système implique trois acteurs : l’étudiant, l’enseignant et l’agent pédagogique. L’application vise à améliorer l’expérience académique, à réduire les erreurs liées aux processus manuels et à moderniser les services universitaires.
+Mots-clés : Application web · Gestion académique · Interface personnalisée · PHP / MySQL · Espace étudiant numérique
+ 
+Abstract 
+The management of academic information within Algerian universities remains fragmented and difficult for students to access. In response to this challenge, the present project proposes the development of a web application that provides each student with a personalized, secure, and intuitive digital workspace. This platform centralizes all individual academic information: viewing grades by module, semester, and academic year with calculated averages and academic status (passed, failed, retake); viewing a personalized timetable by program, group, and level with real-time notifications; and accessing and downloading course materials uploaded by instructors (lectures, tutorials, lab sessions, answer keys, videos).
+The development relies on HTML5/CSS3 for the interface, PHP for server-side processing, and MySQL for relational database management. The system involves three actors: the student, the instructor, and the academic officer. The application aims to improve the academic experience, reduce errors associated with manual processes, and modernize university services.
+Keywords: Web application · Academic management · Personalized interface · PHP / MySQL · Student digital workspace
+ 
+Table des matières
+Analyse des besoins	10
+2.1 Identification des acteurs	10
+Description détaillée des acteurs	11
+2.2 Besoins fonctionnels par acteur	12
+Besoins fonctionnels de l’Étudiant	12
+Besoins fonctionnels de l’Enseignant	12
+Besoins fonctionnels de l’Agent pédagogique	13
+Présentation synthétique – Chronologie des fonctionnalités	14
+Implémentation	15
+3.1 Introduction	15
+3.2 Choix technologiques	15
+3.2.1 Langages utilisés	15
+3.2.2 Frameworks et bibliothèques	15
+3.2.3 Base de données	15
+3.2.4 Outils de développement	16
+3.3 Base de données	16
+3.3.1 Type de base de données	16
+3.3.2 Tables principales	16
+3.3.3 Schéma Entité-Association (ERD)	17
+3.3.4 Relations entre les tables	18
+3.4 Fonctionnalités implémentées	19
+3.4.1 Fonctionnalités de l’Étudiant	19
+3.4.1.1 Diagramme de séquence – Authentification	19
+3.4.2 Fonctionnalités de l’Enseignant	21
+3.4.3 Fonctionnalités de l’Agent pédagogique	22
+3.5 Interface utilisateur	22
+Écrans principaux de l’application	22
+3.6 Tests et validation	23
+3.6.1 Tests unitaires	23
+3.6.2 Tests fonctionnels	24
+3.6.3 Tests d’intégration	25
+3.7 Déploiement	25
+3.7.1 Déploiement local (Phase de développement)	25
+3.7.2 Déploiement en ligne (Phase de livraison)	25
+3.8 Conclusion	26
+Références	27
+ 
+ 
+Introduction Générale
+1.1 Contexte du projet
+L’université est au cœur de la formation académique et professionnelle. Elle constitue un espace d’apprentissage où convergent des milliers d’étudiants, d’enseignants et de personnels administratifs. Dans ce cadre, la gestion efficace des informations académiques représente un enjeu fondamental pour assurer la qualité de l’enseignement et le suivi pédagogique des étudiants.
+À l’Université Oran 1 – Ahmed Ben Bella, comme dans de nombreux établissements algériens, les informations académiques — notamment les notes, les emplois du temps et les supports de cours — sont encore largement gérées de manière fragmentée. Les étudiants doivent se déplacer physiquement pour consulter leurs résultats affichés sur des panneaux, naviguer entre plusieurs plateformes non unifiées pour accéder aux documents pédagogiques, et ne disposent d’aucun système centralisé de notification en cas de modifications de leur planning.
+Dans un contexte mondial de transformation numérique accélérée, où les établissements d’enseignement supérieur adoptent massivement les outils digitaux pour améliorer leurs services, il devient impératif de proposer des solutions adaptées aux besoins réels des étudiants algériens. Les universités disposant d’espaces numériques personnalisés pour leurs étudiants observent une amélioration significative de l’engagement académique, de la réussite et de la satisfaction générale.
+C’est dans ce contexte précis que s’inscrit notre projet : concevoir et développer une application web qui offre à chaque étudiant un espace numérique personnalisé, centralisant toutes les informations académiques qui le concernent, et facilitant la communication entre les différents acteurs du système éducatif.
+1.2 Problématique du projet
+La problématique centrale de ce projet peut être formulée de la manière suivante : comment offrir à chaque étudiant un accès rapide, sécurisé et centralisé à l’ensemble de ses informations académiques personnelles, tout en facilitant la communication avec ses enseignants et l’administration pédagogique ?
+Actuellement, plusieurs lacunes majeures caractérisent la gestion académique dans les universités algériennes :
+•	Les notes et résultats ne sont accessibles qu’après un affichage physique tardif, sans possibilité de consultation en ligne personnalisée ni de visualisation de la progression académique.
+•	Les emplois du temps sont souvent distribués en début de semestre sous format papier et ne reflètent pas en temps réel les annulations ou changements de salles fréquents dans les universités.
+•	Les supports de cours sont transmis de manière informelle, via des groupes de messagerie instantanée, sans organisation ni archivage structuré permettant une consultation ultérieure efficace.
+•	L’absence d’un espace numérique unifié oblige les étudiants à solliciter régulièrement l’administration ou leurs camarades pour obtenir des informations basiques sur leur parcours académique.
+Ces lacunes engendrent une perte de temps considérable pour les étudiants et le personnel enseignant, une difficulté à suivre l’évolution académique individuelle et un manque de fluidité dans la communication pédagogique. La mise en place d’une solution numérique centralisée et personnalisée apparaît donc comme une réponse pertinente et nécessaire.
+1.3 Objectif principal du projet
+L’objectif principal de ce projet est de concevoir et de développer une application web permettant à chaque étudiant de disposer d’un espace numérique personnel sécurisé, centralisant ses informations académiques et facilitant les interactions avec ses enseignants et l’agent pédagogique.
+De manière plus précise, l’application doit permettre :
+•	À l’étudiant de consulter ses notes par module, semestre et année universitaire, de visualiser son emploi du temps personnalisé selon sa filière et son groupe, et de télécharger les supports de cours mis à disposition par ses enseignants.
+•	À l’enseignant de déposer et mettre à jour les ressources pédagogiques, de publier les notes des évaluations, et de gérer les informations liées à ses séances d’enseignement.
+•	À l’agent pédagogique d’administrer l’ensemble des comptes utilisateurs, de paramétrer les emplois du temps et de valider officiellement la publication des notes finales.
+Au-delà de ces fonctionnalités fondamentales, le projet vise également à améliorer l’expérience utilisateur à travers une interface intuitive et responsive, à réduire les erreurs liées aux processus manuels, à fournir des statistiques fiables sur les résultats académiques, et à poser les bases pour de futures évolutions telles que l’intégration de notifications automatiques et de services complémentaires.
+
+
+Analyse des besoins
+L’analyse des besoins constitue une étape fondamentale dans la conception d’un système informatique. Elle permet de définir clairement les attentes de chaque utilisateur et de les traduire en fonctionnalités précises que le système devra offrir. Dans le cadre de ce projet d’application web de gestion académique personnalisée, cette analyse se concentre sur l’identification des acteurs impliqués et la description détaillée de leurs besoins fonctionnels respectifs.
+2.1 Identification des acteurs
+Un acteur représente toute entité externe qui interagit avec le système. Il peut s’agir d’une personne, d’un groupe d’utilisateurs ou d’un autre système. Identifier les acteurs est la première étape de l’analyse des besoins, car cela permet de délimiter le périmètre fonctionnel de l’application et de structurer les cas d’utilisation.
+Le système de gestion de l’interface personnalisée pour l’étudiant implique trois catégories d’acteurs, chacun ayant un rôle spécifique et des interactions particulières avec la plateforme :
+Acteur	Rôle	Interactions principales
+Étudiant	Utilisateur principal de la plateforme. Il accède à son espace personnel pour consulter ses informations académiques.	Consultation des notes, de l’EDT, téléchargement des supports
+Enseignant	Acteur producteur de contenu pédagogique. Il alimente la plateforme avec les ressources et les évaluations.	Dépôt des supports, publication des notes, gestion des séances
+Agent pédagogique	Administrateur du système. Il supervise et contrôle l’ensemble des configurations et validations officielles.	Gestion des comptes, paramétrage de l’EDT, validation des notes
+Description détaillée des acteurs
+L’étudiant est l’acteur central et principal bénéficiaire de l’application. Il dispose d’un compte personnel sécurisé lui permettant d’accéder à son profil académique individuel. Son espace affiche ses notes pour chaque module enseigné, organisées par semestre et par année universitaire. Il peut visualiser ses moyennes calculées automatiquement ainsi que sa situation pédagogique (admis, ajourné ou admis en rattrapage). L’étudiant consulte également son emploi du temps personnalisé en fonction de sa filière, de son groupe (CM, TD, TP) et de son niveau. Il reçoit des notifications en temps réel en cas de changement de salle ou d’annulation de cours. Enfin, il peut télécharger les supports pédagogiques mis à disposition par ses enseignants.
+L’enseignant est l’acteur producteur de contenu académique. Il dispose d’un espace dédié lui permettant de déposer et de mettre à jour les supports de cours (fichiers PDF, présentations PowerPoint, vidéos et liens externes). Il publie les notes des évaluations (examens, contrôles continus, travaux pratiques) pour chaque module qu’il enseigne. Il peut également modifier les informations relatives à ses séances (date, salle, type de cours) et envoyer des annonces ou messages pédagogiques aux étudiants de ses groupes.
+L’agent pédagogique est l’administrateur fonctionnel du système. Il gère l’ensemble des comptes utilisateurs (étudiants et enseignants), supervise le paramétrage des emplois du temps (attribution des groupes, des salles et des enseignants), et assure la validation officielle et la publication des notes finales à l’issue des délibérations. Il constitue le garant de la fiabilité et de la cohérence des informations académiques présentes sur la plateforme.
+2.2 Besoins fonctionnels par acteur
+Les besoins fonctionnels décrivent l’ensemble des actions que chaque acteur peut réaliser dans l’application. Ils sont présentés de manière chronologique afin de refléter le parcours naturel de chaque utilisateur au sein du système.
+Besoins fonctionnels de l’Étudiant
+
+N°	Fonctionnalité	Description
+F.E.01	S’authentifier	Connexion sécurisée via identifiant et mot de passe universitaire.
+F.E.02	Consulter le profil	Accès aux informations personnelles et académiques (filière, niveau, groupe).
+F.E.03	Consulter les notes	Affichage des notes par module, par semestre et par année universitaire.
+F.E.04	Visualiser les moyennes	Calcul et affichage des moyennes générales et des crédits acquis (ECTS).
+F.E.05	Connaître la situation académique	Affichage du statut : Admis / Ajourné / Rattrapage.
+F.E.06	Consulter l’emploi du temps	Visualisation de l’EDT personnalisé (filière, groupe, niveau).
+F.E.07	Recevoir des notifications	Alertes en temps réel pour changements d’horaire ou d’annulation.
+F.E.08	Télécharger les supports	Accès et téléchargement des cours, TD, TP, corrigés et vidéos.
+Besoins fonctionnels de l’Enseignant
+
+N°	Fonctionnalité	Description
+F.P.01	S’authentifier	Connexion sécurisée à l’espace enseignant.
+F.P.02	Déposer les supports	Publication de fichiers pédagogiques (PDF, PPT, vidéos, liens).
+F.P.03	Mettre à jour les supports	Modification ou suppression des ressources déjà publiées.
+F.P.04	Publier les notes	Saisie et envoi des notes d’examens, contrôles et TP.
+F.P.05	Gérer les séances	Modification des informations d’une séance (date, salle, type).
+F.P.06	Envoyer des annonces	Diffusion de messages pédagogiques aux étudiants d’un groupe.
+Besoins fonctionnels de l’Agent pédagogique
+
+N°	Fonctionnalité	Description
+F.A.01	S’authentifier	Connexion sécurisée à l’espace administrateur.
+F.A.02	Gérer les comptes étudiants	Création, modification et suppression des comptes étudiants.
+F.A.03	Gérer les comptes enseignants	Gestion des profils et droits d’accès des enseignants.
+F.A.04	Paramétrer l’emploi du temps	Attribution des groupes, salles et enseignants aux créneaux horaires.
+F.A.05	Valider les notes finales	Contrôle et publication officielle des résultats après délibération.
+F.A.06	Superviser les statistiques	Consultation des tableaux de bord et indicateurs académiques.
+Présentation synthétique – Chronologie des fonctionnalités
+
+Acteur	Chronologie des fonctionnalités
+Étudiant	Authentification → Consultation du profil → Consultation des notes → Visualisation de l’EDT → Téléchargement des supports → Réception des notifications
+Enseignant	Authentification → Dépôt des supports → Publication des notes → Gestion des séances → Envoi d’annonces
+Agent pédagogique	Authentification → Gestion des comptes → Paramétrage de l’EDT → Validation et publication des notes → Supervision des statistiques
+ 
+Implémentation
+3.1 Introduction
+L’implémentation est la phase au cours de laquelle le projet prend vie concrètement. Après avoir analysé les besoins des différents acteurs et défini les fonctionnalités attendues du système, il s’agit désormais de traduire ces éléments en une application web fonctionnelle, stable et maintenable. Ce chapitre présente les choix technologiques effectués, l’architecture de la base de données, les fonctionnalités implémentées pour chaque acteur, l’interface utilisateur conçue, les tests réalisés et les modalités de déploiement de l’application.
+3.2 Choix technologiques
+Le choix des technologies constitue une décision stratégique dans tout projet de développement web. Ces choix ont été guidés par trois critères principaux : la compatibilité avec les compétences acquises en L3 Informatique, la simplicité de mise en œuvre, et l’adéquation avec les besoins fonctionnels identifiés.
+3.2.1 Langages utilisés
+Le projet repose sur trois langages fondamentaux :
+•	HTML5 : langage de balisage structurant l’ensemble des pages web. Il permet de définir la sémantique du contenu affiché à l’utilisateur (formulaires, tableaux, listes, titres, sections).
+•	CSS3 : feuille de style gérant la présentation visuelle des pages. Il permet de créer une interface moderne, responsive et cohérente, adaptée aussi bien aux ordinateurs qu’aux appareils mobiles.
+•	PHP (Hypertext Preprocessor) : langage de script côté serveur permettant le traitement dynamique des données, la gestion des sessions utilisateurs, les interactions avec la base de données et la logique métier de l’application.
+3.2.2 Frameworks et bibliothèques
+•	Bootstrap 5 : framework CSS facilitant la création d’interfaces responsives et professionnelles grâce à un système de grille flexible et des composants UI prêts à l’emploi.
+•	JavaScript (Vanilla JS) : utilisé pour enrichir l’interface utilisateur avec des interactions dynamiques côté client (validation de formulaires, affichage conditionnel, notifications en temps réel).
+•	jQuery : bibliothèque JavaScript simplifiant la manipulation du DOM et les appels AJAX pour la mise à jour partielle des pages sans rechargement complet.
+  3.2.3 Base de données
+•	MySQL : système de gestion de base de données relationnelle (SGBDR) open source. Il a été choisi pour sa fiabilité, sa maturité, sa compatibilité native avec PHP via PDO, et son excellente performance pour les applications académiques de cette envergure.
+3.2.4 Outils de développement
+Outil	Rôle
+Visual Studio Code	Environnement de développement intégré (IDE) principal
+XAMPP / WAMP	Serveur local Apache + PHP + MySQL pour le développement
+phpMyAdmin	Interface graphique pour la gestion de la base de données MySQL
+Git / GitHub	Gestion de versions et collaboration en binôme
+Figma	Conception et maquettage de l’interface utilisateur (UI/UX)
+Postman	Tests des endpoints PHP et vérification des échanges de données
+Le choix de PHP s’explique par sa parfaite intégration avec MySQL via PDO (PHP Data Objects), sa large documentation communautaire et sa présence importante dans l’enseignement informatique algérien. Bootstrap 5 assure une interface moderne et responsive sans nécessiter une courbe d’apprentissage élevée, ce qui est particulièrement adapté au contexte d’un projet académique de niveau L3.
+3.3 Base de données
+3.3.1 Type de base de données
+Une base de données relationnelle a été choisie pour garantir l’intégrité référentielle des données, faciliter les requêtes complexes impliquant plusieurs entités et assurer une organisation structurée des informations académiques. MySQL, couplé à PHP via PDO, offre une solution robuste et éprouvée pour ce type d’application.
+3.3.2 Tables principales
+Table	Attributs principaux	Description
+etudiant	idEtudiant (PK), nom, prenom, email, motDePasse, filiere, groupe, niveau	Compte et profil académique de l’étudiant
+enseignant	idEnseignant (PK), nom, prenom, email, motDePasse, specialite	Compte et informations de l’enseignant
+agent_pedago	idAgent (PK), nom, prenom, email, motDePasse	Compte de l’agent pédagogique
+module	idModule (PK), nomModule, coefficient, credit, semestre, idEnseignant (FK)	Modules d’enseignement
+note	idNote (PK), idEtudiant (FK), idModule (FK), noteDS, noteExam, moyenne, semestre, annee	Notes et résultats académiques
+emploi_temps	idEDT (PK), idModule (FK), idEnseignant (FK), groupe, salle, jour, heureDebut, heureFin, type	Plannings hebdomadaires
+support_cours	idSupport (PK), idModule (FK), idEnseignant (FK), titre, type, cheminFichier, dateDepot	Ressources pédagogiques
+notification	idNotif (PK), idEtudiant (FK), message, dateEnvoi, lu	Alertes et notifications étudiants
+3.3.3 Schéma Entité-Association (ERD)
+Le schéma entité-association ci-dessous représente la structure relationnelle de la base de données et les cardinalités entre les différentes entités du système. Il constitue la représentation logique sur laquelle repose l’implémentation MySQL.
+Schéma Entité-Association – Système de Gestion Académique
+ETUDIANT
+idEtudiant (PK)
+nom, prenom
+email, motDePasse
+filiere, groupe, niveau	1..N	NOTE
+idNote (PK)
+idEtudiant (FK)
+idModule (FK)
+noteDS, noteExam
+moyenne, semestre	N..1	MODULE
+idModule (PK)
+idEnseignant (FK)
+nomModule
+coefficient, credit
+semestre	Cardinalités :
+1 étudiant
+→ N notes
+N notes
+→ 1 module
+Relations secondaires
+ENSEIGNANT
+idEnseignant (PK)
+nom, prenom
+email, motDePasse
+specialite	1..N	SUPPORT_COURS
+idSupport (PK)
+idModule (FK)
+idEnseignant (FK)
+titre, type
+cheminFichier	1..N	EMPLOI_TEMPS
+idEDT (PK)
+idModule (FK)
+idEnseignant (FK)
+groupe, salle, jour
+heureDebut, heureFin	Cardinalités :
+1 enseignant
+→ N supports
+1 enseignant
+→ N créneaux EDT
+AGENT_PEDAGO
+idAgent (PK)
+nom, prenom
+email, motDePasse	valide	NOTE (validation)
+validee (BOOL)
+dateValidation
+idAgentValidateur(FK)	1..N	NOTIFICATION
+idNotif (PK)
+idEtudiant (FK)
+message, dateEnvoi
+lu (BOOL)	Cardinalités :
+1 agent
+→ valide N notes
+1 étudiant
+→ N notifs
+Légende : PK = Clé primaire  |  FK = Clé étrangère  |  1..N = relation un-à-plusieurs  |  N..M = relation plusieurs-à-plusieurs
+Figure 2 – Schéma Entité-Association de la base de données
+3.3.4 Relations entre les tables
+•	Un étudiant est inscrit dans un seul groupe d’une filière, mais peut avoir plusieurs notes (une par module et par semestre).
+•	Un module est associé à un enseignant et peut avoir plusieurs supports de cours et plusieurs créneaux dans l’emploi du temps.
+•	Un enseignant peut enseigner plusieurs modules et déposer plusieurs supports de cours.
+•	L’agent pédagogique valide les notes avant leur publication officielle dans la table note.
+Les notifications sont générées automatiquement lors de modifications dans l’emploi du temps et liées aux étudiants concernés
+3.4 Fonctionnalités implémentées
+Cette section décrit les fonctionnalités développées pour chaque acteur du système, illustrées par des extraits de code commentés et des scénarios d’utilisation concrets.
+3.4.1 Fonctionnalités de l’Étudiant
+Interfaces développées : Page d’authentification, tableau de bord personnel, page des notes par module, page de l’emploi du temps, bibliothèque des supports de cours, page des notifications.
+Le scénario utilisateur type est le suivant : un étudiant se connecte avec son identifiant et son mot de passe. Il accède directement à son tableau de bord qui affiche un résumé de sa situation académique. Il consulte ensuite ses notes pour le semestre en cours, visualise ses moyennes et vérifie son statut (admis/ajourné). Il accède à son emploi du temps personnalisé et reçoit une notification l’informant d’un changement de salle pour un cours de la semaine.
+3.4.1.1 Diagramme de séquence – Authentification
+Le diagramme ci-dessous illustre les échanges entre le navigateur de l’étudiant, le serveur PHP et la base de données MySQL lors du processus d’authentification. Il met en évidence les mécanismes de sécurité mis en place (hachage du mot de passe, gestion de session) et la séquence précise des appels.
+Acteur	Étape	Action / Message échangé	Résultat
+Navigateur	1	Saisie email + mot de passe → POST /login.php	Requête HTTP envoyée
+Serveur PHP	2	Réception des données du formulaire	Variables $email, $mdp extraites
+Serveur PHP	3	Préparation de la requête PDO préparée (protection injection SQL)	Requête sécurisée prête
+Base MySQL	4	SELECT * FROM etudiant WHERE email = ?	Enregistrement retourné ou NULL
+Serveur PHP	5	password_verify() – vérification du hachage bcrypt	Booléen true / false
+Serveur PHP	6a (succès)	Création de la session : $_SESSION[’etudiant_id’]	Session active côté serveur
+Navigateur	7a (succès)	Redirection vers dashboard.php	Tableau de bord affiché
+Serveur PHP	6b (échec)	Incrément du compteur de tentatives échouées	Protection brute-force
+Navigateur	7b (échec)	Retour à login.php avec message d’erreur	Identifiants incorrects
+Figure 3 – Diagramme de séquence du processus d’authentification
+Ce diagramme met en évidence deux points clés de sécurité : l’utilisation de requêtes préparées PDO pour prévenir les injections SQL, et l’application de la fonction password_verify() qui compare le mot de passe soumis avec son condensat bcrypt stocké en base de données, sans jamais exposer le mot de passe en clair.
+Extrait de code – Authentification sécurisée (PHP/PDO) :
+$pdo = new PDO('mysql:host=localhost;dbname=gestion_academique', $user, $pass);
+$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+function authentifierEtudiant($email, $motDePasse) {
+    global $pdo;
+    $stmt = $pdo->prepare('SELECT * FROM etudiant WHERE email = ?');
+    $stmt->execute([$email]);
+    $etudiant = $stmt->fetch(PDO::FETCH_ASSOC);
+    if ($etudiant && password_verify($motDePasse, $etudiant['motDePasse'])) {
+        $_SESSION['etudiant_id'] = $etudiant['idEtudiant'];
+        return true;
+    }
+    return false;
+}
+Extrait de code – Récupération des notes d’un étudiant :
+function getNotesByEtudiant($idEtudiant, $semestre) {
+    global $pdo;
+    $stmt = $pdo->prepare(
+        'SELECT m.nomModule, n.noteDS, n.noteExam, n.moyenne
+         FROM note n JOIN module m ON n.idModule = m.idModule
+         WHERE n.idEtudiant = ? AND n.semestre = ?'
+    );
+    $stmt->execute([$idEtudiant, $semestre]);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+3.4.2 Fonctionnalités de l’Enseignant
+Interfaces développées : Espace enseignant avec tableau de bord, gestionnaire de supports de cours, formulaire de saisie des notes, gestionnaire des séances d’enseignement, outil d’envoi d’annonces.
+L’enseignant accède à son espace personnel après authentification. Il peut déposer un nouveau support de cours en précisant le module concerné, le type de document (Cours, TD, TP, Corrigé) et en téléversant le fichier. Il saisit ensuite les notes des évaluations pour ses étudiants et valide la saisie. En cas de modification d’une séance, il met à jour les informations correspondantes, ce qui déclenche automatiquement une notification vers les étudiants concernés.
+Extrait de code – Dépôt d’un support de cours :
+function deposerSupport($idEnseignant, $idModule, $titre, $type, $fichier) {
+    global $pdo;
+    $ext = pathinfo($fichier['name'], PATHINFO_EXTENSION);
+    $nomFichier = uniqid() . '.' . $ext;
+    $chemin = 'uploads/supports/' . $nomFichier;
+    move_uploaded_file($fichier['tmp_name'], $chemin);
+    $stmt = $pdo->prepare(
+        'INSERT INTO support_cours (idModule, idEnseignant, titre, type, cheminFichier, dateDepot)
+         VALUES (?,?,?,?,?,NOW())'
+    );
+    $stmt->execute([$idModule, $idEnseignant, $titre, $type, $chemin]);
+}
+3.4.3 Fonctionnalités de l’Agent pédagogique
+Interfaces développées : Tableau de bord administratif, gestionnaire des comptes utilisateurs (étudiants et enseignants), configurateur de l’emploi du temps, outil de validation et publication des notes finales, tableau de bord statistique.
+Extrait de code – Validation et publication des notes finales :
+function validerNoteFinale($idNote, $idAgent) {
+    global $pdo;
+    $stmt = $pdo->prepare(
+        'UPDATE note SET validee = 1, dateValidation = NOW(),
+         idAgentValidateur = ? WHERE idNote = ?'
+    );
+    $stmt->execute([$idAgent, $idNote]);
+    notifierEtudiant($idNote);
+}
+3.5 Interface utilisateur
+L’interface utilisateur a été conçue selon les principes du design responsive et de l’accessibilité numérique. L’objectif principal est d’offrir une expérience intuitive, claire et agréable à chaque catégorie d’utilisateurs, quel que soit le dispositif utilisé (ordinateur, tablette ou smartphone).
+Écrans principaux de l’application
+Page / Écran	Contenu et fonctionnalités
+Page d’accueil	Présentation de la plateforme, accès aux formulaires d’authentification selon le type d’utilisateur.
+Page de connexion	Formulaire sécurisé avec validation côté client (JavaScript) et côté serveur (PHP). Gestion des tentatives échouées.
+Tableau de bord étudiant	Résumé académique : dernières notes publiées, prochain cours du jour, documents récemment déposés, alertes.
+Page Notes & Résultats	Affichage des notes par module, calcul des moyennes par semestre, indication du statut pédagogique.
+Page Emploi du temps	Calendrier hebdomadaire personnalisé avec filtre par groupe/filière. Indication visuelle des modifications récentes.
+Bibliothèque des supports	Liste filtrée par module et type (Cours/TD/TP/Corrigé) avec boutons de téléchargement direct.
+Espace enseignant	Dashboard avec accès rapide au dépôt de supports, à la saisie de notes et à la gestion des séances.
+Panneau agent pédagogique	Interface d’administration complète : gestion des comptes, configuration de l’EDT, validation des notes finales.
+Chaque écran a été conçu en respectant les principes suivants : hiérarchie visuelle claire avec une palette de couleurs cohérente (bleu institutionnel, blanc, gris clair), navigation intuitive par menu latéral ou barre supérieure, retour visuel immédiat pour toutes les actions utilisateur (messages de confirmation, indicateurs de chargement), et adaptation complète aux différentes tailles d’écran grâce au système de grille Bootstrap 5.
+3.6 Tests et validation
+La phase de tests est indispensable pour garantir la fiabilité, la cohérence et la sécurité de l’application avant son déploiement. Trois niveaux de tests ont été réalisés de manière progressive, chacun ciblant un aspect différent du système.
+3.6.1 Tests unitaires
+Les tests unitaires vérifient le bon fonctionnement de chaque fonction PHP isolément, indépendamment du reste du système. Ils permettent de détecter rapidement les erreurs de logique dans le code source.
+Fonction testée	Cas de test	Résultat attendu	Statut
+authentifierEtudiant()	Identifiants corrects	Connexion réussie, session créée	✓ OK
+authentifierEtudiant()	Mot de passe incorrect	Retour false, message d’erreur	✓ OK
+getNotesByEtudiant()	ID valide, semestre S1	Liste des notes du semestre	✓ OK
+deposerSupport()	Fichier PDF valide	Fichier enregistré, entrée en BD	✓ OK
+validerNoteFinale()	ID note existant	Note validée, notification envoyée	✓ OK
+calculerMoyenne()	Notes DS=12, Exam=14, Coef=2	Moyenne = 13.33	✓ OK
+3.6.2 Tests fonctionnels
+Les tests fonctionnels valident le bon déroulement des scénarios d’utilisation complets pour chaque acteur du système. Ils simulent les interactions réelles des utilisateurs avec l’interface.
+•	Scénario Étudiant : Un étudiant se connecte, consulte ses notes du semestre 2, télécharge un support de TD en physique, vérifie son emploi du temps du lendemain. → Toutes les actions se sont déroulées sans erreur, les données affichées correspondent aux enregistrements en base de données.
+•	Scénario Enseignant : Un enseignant dépose un corrigé d’examen en PDF pour son module, puis saisit et soumet les notes de 30 étudiants. → Le fichier est correctement enregistré dans le répertoire prévu et les notes apparaissent dans l’espace de chaque étudiant concerné.
+•	Scénario Agent pédagogique : L’agent crée un nouveau compte étudiant, configure un créneau d’emploi du temps, puis valide et publie les notes finales d’un semestre. → Les opérations sont correctement tracées et reflétées dans les espaces des utilisateurs concernés.
+3.6.3 Tests d’intégration
+Les tests d’intégration vérifient la cohérence des interactions entre les différents modules du système : le module d’authentification, le module de gestion des notes, le module des supports et le module de l’emploi du temps.
+•	Test d’intégration 1 : Vérification que la publication des notes par l’enseignant déclenche automatiquement l’envoi d’une notification aux étudiants concernés. → Résultat : notifications reçues avec succès dans l’espace de chaque étudiant.
+•	Test d’intégration 2 : Vérification que la modification d’un créneau dans l’emploi du temps par l’agent pédagogique est immédiatement reflétée dans l’espace de l’étudiant et génère une alerte. → Résultat : mise à jour instantanée confirmée.
+•	Test d’intégration 3 : Lors des tests, un problème de cohérence entre la validation des notes par l’agent et leur affichage chez l’étudiant a été identifié. Il a été corrigé en ajoutant une vérification du champ validee dans la requête de récupération des notes.
+3.7 Déploiement
+Le déploiement de l’application a été réalisé en deux étapes successives, permettant de valider le système dans un environnement contrôlé avant de le rendre accessible en ligne.
+3.7.1 Déploiement local (Phase de développement)
+Durant toute la phase de développement, l’application a été hébergée sur un serveur local grâce à XAMPP (Apache + PHP + MySQL). Cette configuration a permis de travailler en binôme de manière efficace, de tester rapidement chaque fonctionnalité et de déboguer sans contrainte de connectivité internet.
+3.7.2 Déploiement en ligne (Phase de livraison)
+Pour la présentation finale du projet, l’application a été déployée sur un hébergement web partagé. Les étapes de déploiement sont les suivantes :
+Étape	Action réalisée
+1	Export de la base de données MySQL via phpMyAdmin (fichier .sql)
+2	Transfert des fichiers PHP/HTML/CSS vers le serveur via FTP (FileZilla)
+3	Importation de la base de données sur le serveur de production
+4	Mise à jour des paramètres de connexion PDO (hôte, nom de BD, identifiants)
+5	Vérification de l’ensemble des fonctionnalités en environnement de production
+6	Tests finaux d’accès, de sécurité et de performance sur le serveur en ligne
+Les avantages d’un déploiement en ligne sont multiples : accessibilité universelle 24h/24 et 7j/7 sans contrainte matérielle, sauvegarde automatique des données sur le serveur distant, sécurité renforcée par les protocoles HTTPS, et possibilité de démonstration en direct lors de la soutenance.
+3.8 Conclusion
+Ce chapitre a présenté en détail l’implémentation complète du projet d’application web pour la gestion de l’interface personnalisée pour l’étudiant. Depuis le choix raisonné des technologies jusqu’au déploiement final en ligne, chaque étape a été conduite de manière méthodique et structurée.
+L’application développée répond aux besoins fonctionnels identifiés lors de l’analyse : l’étudiant dispose désormais d’un espace numérique personnel centralisant ses notes, son emploi du temps et ses supports de cours ; l’enseignant peut alimenter la plateforme en ressources pédagogiques et publier les résultats des évaluations ; l’agent pédagogique administre l’ensemble du système et garantit la fiabilité des informations académiques publiées.
+Les tests réalisés — unitaires, fonctionnels et d’intégration — ont confirmé la robustesse et la cohérence du système. Les quelques anomalies détectées ont été corrigées avant la mise en production, ce qui témoigne d’une démarche qualité rigoureuse tout au long du développement.
+Ce projet constitue une contribution concrète à la digitalisation des services académiques universitaires et offre des perspectives d’évolution significatives : intégration d’un système de notifications push, développement d’une application mobile complémentaire, mise en place d’un module de statistiques avancées pour l’administration, et connexion avec les systèmes d’information existants de l’université.

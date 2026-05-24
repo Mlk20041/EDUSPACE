@@ -1,0 +1,37 @@
+on agent pedagogique interface : 
+
+   on ACCUEIL : 
+ - on comptes remove facultes totales and total des departements 
+
+  
+   on COMPTES ETUDIANTS : 
+    - when ajouter un etudiant i want you to creat a rondom mote de pass that's of 6 letters mixed between capital and small letters and numbers .
+    - on the table remove reinscription 
+    - on actes on the table when i click on the eye : 
+      . remove C and D and E 
+      . next to section add a clickable boton saying afisher matricule and motedepass . when i click on it , it pops a fenetre of the matricule and mote de pass making them able to be copied plus a small button saying export matricul et mote de pass in a pdf file , containing : 
+      the name of the univ .
+      the name of the faculty 
+      the name of the departement 
+      the full name of the student 
+      the matricule and mote de pass 
+ 
+    - on the table add an abality the select the student that i want and the same fonctionality i told you about adding a button saying export matricul et mote de pass in a pdf file containing all the previeus infos . 
+on the pdf file i want each student to be at an alone page and each page is full of the info i told you about  : 
+     the name of the univ .
+      the name of the faculty 
+      the name of the departement 
+      the full name of the student 
+      the matricule and mote de pass 
+
+
+     - when ajouter un etudiant on numero de matricule d'ont make it auto si vide 
+     - on filiere make it automaticaly selected as the agent bedagogique departement he is in and make it nonchangable 
+
+     
+on ENSEIGNANT :
+ 
+  - if an enseignant teaches in more then one departenement i want him to automatically poping out on the other agent departement that he already have an account and to be added to the table on his account on comtes enseignant . 
+  - on actions on modification when we delebrate each teacher what he teach : i want you to leave module as it is and type to make it able to select for then one (exp : cm , and td  and if he select cm sections apears and if he select td groups apears if both , both apears ) 
+ on module i want only the modules on that departement to apears not all the module (in case he teaches on more then one departement ) . 
+ 

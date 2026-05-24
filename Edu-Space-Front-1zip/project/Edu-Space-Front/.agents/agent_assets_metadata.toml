@@ -1,0 +1,14 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "zY9xsv5-5MMw4fVKrNxmH"
+uri = "file://EduSpace.zip"
+type = "unspecified"
+title = "EduSpace — Code source complet"
+
+[[outputs]]
+id = "gA5dQpNXZ_EC0Z71CXYRm"
+uri = "file://EduSpace-Standalone.zip"
+type = "unspecified"
+title = "EduSpace — Package complet autonome (97 fichiers)"
